@@ -2,7 +2,7 @@
 
 HandleOnly 可以在保留手势导航的同时隐藏或恢复屏幕底部的小白条。隐藏只改变指示条颜色，底部留白需通过独立的实验性高度功能调整。
 
-**[下载 v0.5.1 APK](https://github.com/liangtju/HandleOnly/releases/download/v0.5.1/HandleOnly_XQ-CT72_v0.5.1.apk)** · [版本说明和源码](https://github.com/liangtju/HandleOnly/releases/tag/v0.5.1) · [SHA-256 校验值](checks/SHA256SUMS)
+**[下载 v0.5.1 APK](https://github.com/liangtju/HandleOnly/raw/refs/heads/main/downloads/HandleOnly_XQ-CT72_v0.5.1.apk)** · [版本说明和源码](https://github.com/liangtju/HandleOnly/releases/tag/v0.5.1) · [SHA-256 校验值](checks/SHA256SUMS)
 
 > **卸载前**请先恢复默认高度和小白条显示。卸载应用不会自动撤销系统覆盖。
 
