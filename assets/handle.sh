@@ -174,11 +174,9 @@ refresh() {
   readnav && [ "$m" = 2 ] && active "$navbar" "$G" && ! active "$navbar" "$T"
 }
 main() {
-  model=$(getprop ro.product.model)
-  build=$(getprop ro.build.display.id)
   sdk=$(getprop ro.build.version.sdk)
   user=$(am get-current-user </dev/null)
-  say "HandleOnly 0.5 • $op • $model • $build • user=$user • uid=$(id -u)"
+  say "HandleOnly 0.5.2 • $op • API=$sdk • user=$user • uid=$(id -u)"
   if [ "$op" = status ]; then
     readnav || stop '导航状态读取失败。'
     say "navigation_mode=$m"
@@ -190,8 +188,7 @@ main() {
     printf '%s\n' "$items" | grep -F "$F:XQCT72Handle02" || :
     exit 0
   fi
-  [ "$(id -u)" = 0 ] && [ "$model" = XQ-CT72 ] && [ "$sdk" = 34 ] && [ "$user" = 0 ] || stop '请确认 Root、机型、Android 14 和主用户。'
-  case "$build" in 64.2.F.2.233|64.2.F.2.233\ *) ;; *) stop '固件不匹配。' ;; esac
+  [ "$(id -u)" = 0 ] && [ "$sdk" = 34 ] && [ "$user" = 0 ] || stop '请确认 Root、Android 14 和主用户。'
   trap cleanup EXIT
   trap 'exit 130' HUP INT TERM
   mkdir "$lock" || stop '已有操作在运行，或无法建立运行锁。请勿连续点击。'

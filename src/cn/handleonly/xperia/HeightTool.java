@@ -36,8 +36,8 @@ public final class HeightTool {
     public static void main(String[] args){
         try{
             if(android.os.Process.myUid()!=0 || android.os.Build.VERSION.SDK_INT!=34 ||
-               !"XQ-CT72".equals(android.os.Build.MODEL)||args.length!=1)
-                throw new IllegalStateException("Requires XQ-CT72, API 34, root");
+               args.length!=1)
+                throw new IllegalStateException("Requires API 34, root");
             FabricatedOverlay overlay=make(Integer.parseInt(args[0]));
             Class<?> tx=Class.forName("android.content.om.OverlayManagerTransaction$Builder");
             Object b=tx.getConstructor().newInstance();

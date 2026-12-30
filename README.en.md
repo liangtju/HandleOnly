@@ -1,22 +1,20 @@
 [简体中文](README.md) · English
 
-# HandleOnly · Gesture handle toggle v0.5.1
+# HandleOnly · Gesture handle toggle v0.5.2 Trial
 
 Hide or restore the small bar at the bottom of the screen while keeping gesture navigation enabled. Hiding the handle makes it transparent. To reduce the space below apps, use the separate experimental height control.
 
-## Check your device before installing
+## Compatibility and testing
 
-**The author tested v0.5.1 on their own Sony Xperia 1 IV (XQ-CT72) and confirmed it worked on that phone.** Check the model and build number under **Settings → About phone**.
+**The author has only tested HandleOnly on a Sony Xperia 1 IV (mainland China XQ-CT72, Android 14, build 64.2.F.2.233).** The confirmed working version was v0.5.1. **v0.5.2 has not been tested on a physical phone.**
 
-| Requirement | Supported configuration |
-| --- | --- |
-| Device | Sony Xperia 1 IV, mainland China variant (XQ-CT72) |
-| System and build | Android 14 (API 34), `64.2.F.2.233` |
-| User and privileges | Owner (user 0) with working `su` access. Temporary root is sufficient. |
+This trial removes model and firmware checks. It still requires Android 14 (API 34), owner user 0 and root via `su`. Temporary root is sufficient. Other phones can try it, but navigation overlays, colors and default heights vary. The app may refuse a change or fail to restore navigation.
 
-> **Other models and firmware builds are unsupported.** This includes other regional variants of the Xperia 1 IV and XQ-CT72 phones running different firmware. Installation, launch or a successful status query does not establish compatibility. The script checks the requirements before making changes and stops on a mismatch. Keep these checks in place. Differences in navigation resources and internal APIs could break navigation or prevent recovery.
+> **Upgrading from v0.5.1?** This APK uses a different signing key. Restore the default height and show the handle in the old app, confirm both changes, then uninstall it before installing v0.5.2. An in-place update will fail.
 
-**[Download the v0.5.1 APK](https://github.com/liangtju/HandleOnly/raw/refs/heads/main/downloads/HandleOnly_XQ-CT72_v0.5.1.apk)** · [Release notes and source](https://github.com/liangtju/HandleOnly/releases/tag/v0.5.1) · [SHA-256 checksum](checks/SHA256SUMS)
+Start with a status query. Keep the recovery commands accessible on another device. Test hiding and restoring the handle before trying height changes. Stop if navigation or resource readings look unexpected. The `XQCT72` overlay names are retained for recovery on all models.
+
+**[Download the v0.5.2 APK](https://github.com/liangtju/HandleOnly/raw/refs/heads/main/downloads/HandleOnly_v0.5.2.apk)** · [Release notes and source](https://github.com/liangtju/HandleOnly/releases/tag/v0.5.2) · [SHA-256 checksum](checks/SHA256SUMS)
 
 > **Before uninstalling**, restore the default height and show the handle again. Uninstalling leaves system overlays in place.
 
@@ -30,7 +28,7 @@ HandleOnly does not install root, start at boot or require Termux. It requests n
 
 ## Experimental bottom bar height
 
-1. Open **底栏高度** (Bottom bar height) and check the status. The expected stock height in gesture mode is 24 dp in both orientations.
+1. Open **底栏高度** (Bottom bar height) and check the status. The height feature assumes the stock height in gesture mode is 24 dp in both orientations.
 2. Choose a height from 0 to 23 dp in 1 dp steps. Start with **16 dp** and tap **试用 20 秒** (Try for 20 seconds). Check the actual gap, bottom buttons, Home gesture and keyboard. At 0 dp, gestures may interfere with buttons.
 3. The timer starts after the script reads back the requested value. The script then attempts to restore and verify the original height. Allow extra time for system updates.
 4. If the gap stays the same, stop even if the reported height changed. Apps and keyboards may manage their own spacing. Only after a successful trial can you tap **应用高度** (Apply height). Both orientations use the same value.
@@ -41,7 +39,7 @@ HandleOnly does not install root, start at boot or require Termux. It requests n
 - Tap **查看运行记录** (View log) and copy the output before checking status again. Each action replaces the previous log.
 - If stuck in three-button mode, restore the default height and select gesture navigation in Android settings. Renew root access if necessary.
 - If the system rejects the height API, the color controls can still work independently. The app attempts to disable a failed height change. Force-stopping the app, power loss or loss of root can interrupt recovery.
-- If needed, run the following commands individually in a root shell on the supported device. The first disables the height override. The other two disable the color overrides. Missing entries can report an error. Refresh navigation manually afterward.
+- If needed, run the following commands individually in a root shell on the phone running HandleOnly. The first disables the height override. The other two disable the color overrides. Missing entries can report an error. Refresh navigation manually afterward.
 
 ```sh
 cmd overlay disable --user 0 com.android.shell:XQCT72Inset05
@@ -55,7 +53,7 @@ cmd overlay disable --user 0 com.android.shell:XQCT72Handle02Dark
 
 [The bundled script](assets/handle.sh) uses two transparent SystemUI color overlays. The separate height overlay targets `navigation_bar_height` and `navigation_bar_height_landscape`. HeightTool runs through `app_process` and uses internal Android APIs. The reported system height comes from resources. The displayed gap measures the app window’s bottom navigation inset.
 
-Version 0.5.1 (version code 6) fixes a startup crash by moving system bar styling into the day and night themes. It can update the original v0.5.0 APK in place with the same signing certificate.
+The earlier v0.5.1 release (version code 6) fixed a startup crash by moving system bar styling into the day and night themes. It can update the original v0.5.0 APK in place with the same signing certificate.
 
 The [test records](checks/) include signing, alignment and mock command checks. Android 14 Robolectric launch tests passed in day, night and landscape configurations for v0.5.1. These automated tests do not exercise root on a physical phone.
 

@@ -104,7 +104,7 @@ public final class MainActivity extends Activity {
         scroll.addView(box,new ScrollView.LayoutParams(-1,-2));setContentView(scroll);
         LinearLayout top=stack(LinearLayout.HORIZONTAL);
         top.addView(text("手势条开关",25,ink,true),lp(0,-2,1));
-        top.addView(text("v0.5.1",13,sub,false));append(box,top,0);
+        top.addView(text("v0.5.2 试用",13,sub,false));append(box,top,0);
         append(box,text(Build.MODEL+"   /   Android "+Build.VERSION.RELEASE,13,sub,false),5);
         LinearLayout tabs=stack(LinearLayout.HORIZONTAL);
         barTab=button("小白条",soft,accent);heightTab=button("底栏高度",soft,accent);
@@ -185,9 +185,9 @@ public final class MainActivity extends Activity {
     }
     private void go(Action act){
         if(busy)return;
-        if(!Build.MODEL.equals("XQ-CT72") || Build.VERSION.SDK_INT!=34 || !Build.DISPLAY.matches("64\\.2\\.F\\.2\\.233( .*)?")){
-            warning=true;title="设备或固件不匹配";hint="仅适配 XQ-CT72 国行 64.2.F.2.233。未申请 Root。";
-            log=Build.MODEL+" • "+Build.DISPLAY;state=0;render();return;
+        if(Build.VERSION.SDK_INT!=34){
+            warning=true;title="Android 版本不匹配";hint="试用版仅支持 Android 14。未申请 Root。";
+            log="API "+Build.VERSION.SDK_INT;state=0;render();return;
         }
         if(act==Action.APPLY&&trial!=selected)return;
         if(act==Action.PREVIEW||act==Action.RESET||act==Action.APPLY)trial=-1;

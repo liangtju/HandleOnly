@@ -6,7 +6,7 @@ su)
  if [ "$SC" = refused ]; then echo denied; exit 9; fi
  exec "$TESTSH" -s ;;
 id) echo "${TEST_UID:-0}" ;;
-getprop) case "$1" in ro.product.model) echo "${MODEL:-XQ-CT72}";; ro.build.version.sdk) echo 34;; ro.build.display.id) echo "${BUILD:-64.2.F.2.233 release-keys}";; esac ;;
+getprop) case "$1" in ro.product.model) echo "${MODEL:-XQ-CT72}";; ro.build.version.sdk) echo "${SDK:-34}";; ro.build.display.id) echo "${BUILD:-64.2.F.2.233 release-keys}";; esac ;;
 am) echo "${USR:-0}" ;;
 settings) cat nav ;;
 sleep)

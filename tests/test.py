@@ -2,7 +2,7 @@ import subprocess as sp, tempfile, os, shutil, zipfile
 from pathlib import Path
 base=Path(__file__).resolve().parent
 root=base.parent
-with zipfile.ZipFile(root/'build/HandleOnly_XQ-CT72_v0.5.1.apk') as apk:
+with zipfile.ZipFile(root/'build/HandleOnly_v0.5.2.apk') as apk:
     assert not apk.testzip()
     assert apk.read('assets/handle.sh')==(root/'assets/handle.sh').read_bytes()
     script=apk.read('assets/handle.sh').decode()
@@ -34,7 +34,7 @@ with tempfile.TemporaryDirectory() as temp:
                 assert r.returncode==rc and out in r.stdout and count==finish and (wd/'nav').read_text().strip()==str(after) and (wd/'.lock').exists()==lock,(name,count,r)
                 log=(wd/'log').read_text() if (wd/'log').exists() else ''
                 if name in ['known','variant','restore','repeat']:assert 'enable-exclusive --user 0 --category com.android.internal.systemui.navbar.threebutton' in log
-                if name in ['locked','unknown','manual','manualrestore','foreign','wrong','noroot','read','mode','missing','wronguser','refused']:assert 'enable-exclusive' not in log
+                if name in ['locked','unknown','manual','manualrestore','wrongapi','noroot','read','mode','missing','wronguser','refused']:assert 'enable-exclusive' not in log
                 if name=='repeat':assert 'fabricate' not in log
                 if name=='variant':assert 'gestural_narrow_back' in log
                 h=wd/'XQCT72Inset05'
@@ -47,8 +47,9 @@ with tempfile.TemporaryDirectory() as temp:
         case('missing',sc='missing',rc=3,out='MANUAL')
         case('read','status',start=2,out='hidden')
         case('read','status',finish=0,out='stock')
-        case('foreign',env={'BUILD':'other'},rc=1,finish=0)
-        case('wrong',env={'MODEL':'XQ'},rc=1,finish=0)
+        case('other-device',env={'MODEL':'Other'})
+        case('other-build',env={'BUILD':'Other firmware'})
+        case('wrongapi',env={'SDK':'35'},rc=1,finish=0)
         case('wronguser',env={'USR':'10'},rc=1,finish=0)
         case('mode',before=0,after=0,rc=1,finish=0)
         case('restore','show',start=2,finish=0,out='完成 •')

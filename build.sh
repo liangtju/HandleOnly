@@ -15,7 +15,7 @@ java -m jdk.compiler/com.sun.tools.javac.Main -encoding UTF-8 -source 8 -target 
 "$BT/d8" --min-api 34 --lib "$ANDROID_JAR" --output "$work/dex" "$work"/classes/cn/handleonly/xperia/*.class
 (cd "$work/dex"; zip -q -0 "$work/app.apk" classes.dex)
 "$BT/zipalign" -f 4 "$work/app.apk" "$work/aligned.apk"
-out="$PWD/build/HandleOnly_XQ-CT72_v0.5.1.apk"
+out="$PWD/build/HandleOnly_v0.5.2.apk"
 "$BT/apksigner" sign --ks "$KS" --ks-pass env:KS_PASS --v1-signing-enabled false --v2-signing-enabled true --v3-signing-enabled true --v4-signing-enabled false --out "$out" "$work/aligned.apk"
 "$BT/apksigner" verify --verbose --print-certs "$out"
 "$BT/zipalign" -c 4 "$out"
