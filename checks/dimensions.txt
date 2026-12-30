@@ -1,0 +1,1 @@
+Android 14: 24 heights, two resources each, dimension type, value and unit OK

@@ -1,0 +1,53 @@
+JUnit version 4.13.2
+.E.E.E
+Time: 9.353
+There were 3 failures:
+1) day(cn.handleonly.xperia.LaunchTest)
+java.lang.NullPointerException: Cannot invoke "com.android.internal.policy.DecorView.getWindowInsetsController()" because "this.mDecor" is null
+	at com.android.internal.policy.PhoneWindow.getInsetsController(PhoneWindow.java:3968)
+	at cn.handleonly.xperia.MainActivity.onCreate(MainActivity.java:102)
+	at android.app.Activity.performCreate(Activity.java:8595)
+	at android.app.Activity.performCreate(Activity.java:8573)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+	at org.robolectric.android.internal.RoboMonitoringInstrumentation.callActivityOnCreate(RoboMonitoringInstrumentation.java:382)
+	at org.robolectric.android.controller.ActivityController.lambda$create$0(ActivityController.java:138)
+	at org.robolectric.shadows.ShadowPausedLooper.runPaused(ShadowPausedLooper.java:243)
+	at org.robolectric.android.controller.ActivityController.create(ActivityController.java:136)
+	at org.robolectric.android.controller.ActivityController.create(ActivityController.java:146)
+	at org.robolectric.android.controller.ActivityController.setup(ActivityController.java:341)
+	at cn.handleonly.xperia.LaunchTest.runActivity(LaunchTest.java:30)
+	at cn.handleonly.xperia.LaunchTest.day(LaunchTest.java:50)
+2) night(cn.handleonly.xperia.LaunchTest)
+java.lang.NullPointerException: Cannot invoke "com.android.internal.policy.DecorView.getWindowInsetsController()" because "this.mDecor" is null
+	at com.android.internal.policy.PhoneWindow.getInsetsController(PhoneWindow.java:3968)
+	at cn.handleonly.xperia.MainActivity.onCreate(MainActivity.java:102)
+	at android.app.Activity.performCreate(Activity.java:8595)
+	at android.app.Activity.performCreate(Activity.java:8573)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+	at org.robolectric.android.internal.RoboMonitoringInstrumentation.callActivityOnCreate(RoboMonitoringInstrumentation.java:382)
+	at org.robolectric.android.controller.ActivityController.lambda$create$0(ActivityController.java:138)
+	at org.robolectric.shadows.ShadowPausedLooper.runPaused(ShadowPausedLooper.java:243)
+	at org.robolectric.android.controller.ActivityController.create(ActivityController.java:136)
+	at org.robolectric.android.controller.ActivityController.create(ActivityController.java:146)
+	at org.robolectric.android.controller.ActivityController.setup(ActivityController.java:341)
+	at cn.handleonly.xperia.LaunchTest.runActivity(LaunchTest.java:30)
+	at cn.handleonly.xperia.LaunchTest.night(LaunchTest.java:51)
+3) landscape(cn.handleonly.xperia.LaunchTest)
+java.lang.NullPointerException: Cannot invoke "com.android.internal.policy.DecorView.getWindowInsetsController()" because "this.mDecor" is null
+	at com.android.internal.policy.PhoneWindow.getInsetsController(PhoneWindow.java:3968)
+	at cn.handleonly.xperia.MainActivity.onCreate(MainActivity.java:102)
+	at android.app.Activity.performCreate(Activity.java:8595)
+	at android.app.Activity.performCreate(Activity.java:8573)
+	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1456)
+	at org.robolectric.android.internal.RoboMonitoringInstrumentation.callActivityOnCreate(RoboMonitoringInstrumentation.java:382)
+	at org.robolectric.android.controller.ActivityController.lambda$create$0(ActivityController.java:138)
+	at org.robolectric.shadows.ShadowPausedLooper.runPaused(ShadowPausedLooper.java:243)
+	at org.robolectric.android.controller.ActivityController.create(ActivityController.java:136)
+	at org.robolectric.android.controller.ActivityController.create(ActivityController.java:146)
+	at org.robolectric.android.controller.ActivityController.setup(ActivityController.java:341)
+	at cn.handleonly.xperia.LaunchTest.runActivity(LaunchTest.java:30)
+	at cn.handleonly.xperia.LaunchTest.landscape(LaunchTest.java:52)
+
+FAILURES!!!
+Tests run: 3,  Failures: 3
+

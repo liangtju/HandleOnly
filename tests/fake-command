@@ -1,0 +1,88 @@
+#!/bin/sh
+# Host-only executable test fixtures. No system commands on Android are called.
+case "${0##*/}" in
+su)
+ [ "$1" = "-c" ] && [ "$2" = "/system/bin/sh -s" ] || exit 90
+ if [ "$SC" = refused ]; then echo denied; exit 9; fi
+ exec "$TESTSH" -s ;;
+id) echo "${TEST_UID:-0}" ;;
+getprop) case "$1" in ro.product.model) echo "${MODEL:-XQ-CT72}";; ro.build.version.sdk) echo 34;; ro.build.display.id) echo "${BUILD:-64.2.F.2.233 release-keys}";; esac ;;
+am) echo "${USR:-0}" ;;
+settings) cat nav ;;
+sleep)
+if [ "$1" = 20 ] && [ "$SC" = h_interrupt ]; then kill -TERM "$PPID"; fi
+exit 0 ;;
+app_process)
+[ "$1" = /system/bin ] && [ "$2" = cn.handleonly.xperia.HeightTool ] && [ -r "$CLASSPATH" ] || exit 87
+[ "$SC" != unsupported ] || exit 88
+echo "$3" >number
+echo ' ' >XQCT72Inset05
+exit 0 ;;
+cmd)
+echo "$*" >>log
+[ "$1" = overlay ] || exit 90
+shift
+case "$1" in
+list)
+[ "$2 $3" = "--user 0" ] || exit 91
+if [ "$4" = android ]; then
+echo android
+if [ -f XQCT72Inset05 ]; then echo "[$(cat XQCT72Inset05)] com.android.shell:XQCT72Inset05"; fi
+g=x; t=" "
+if [ "$(cat nav)" = 0 ]; then g=" "; t=x; fi
+echo "[$g] com.android.internal.systemui.navbar.gestural${SUFFIX}"
+[ "$SC" = missing ] || echo "[$t] com.android.internal.systemui.navbar.threebutton"
+exit 0
+fi
+[ "$4" = com.android.systemui ] || exit 92
+echo com.android.systemui
+for f in XQCT72Handle02*; do [ -f "$f" ] && echo "[$(cat "$f")] com.android.shell:$f"; done
+exit 0 ;;
+lookup)
+if [ "$4" = android ]; then
+value=24
+if grep -qs x XQCT72Inset05; then value=$(cat number); fi
+case "$5" in
+android:dimen/navigation_bar_height) [ "$SC" = other_height ] && value=21 ;;
+android:dimen/navigation_bar_height_landscape) [ "$SC" = miss_land ] && value=24 ;;
+android:dimen/navigation_bar_frame_height) value=48 ;;
+android:dimen/navigation_bar_gesture_height) value=32; if [ "$SC" = bad_touch ] && grep -qs x XQCT72Inset05; then value=16; fi ;;
+*) exit 95 ;;
+esac
+echo "$value.0dip"
+exit 0
+fi
+[ "$2 $3 $4" = "--user 0 com.android.systemui" ] || exit 93
+case "$5" in
+com.android.systemui:color/navigation_bar_home_handle_light_color) v='#ebffffff'; z='#0'; key=Light ;;
+com.android.systemui:color/navigation_bar_home_handle_dark_color) v='#99000000'; z='#00000000'; key=Dark ;;
+*) exit 94;; esac
+if grep -qs x XQCT72Handle02$key && [ "$SC" != ignored ]; then echo "$z"; else echo "$v"; fi ;;
+fabricate) [ "$2 $3 $4" = "--target com.android.systemui --name" ] && [ "$7 $8" = '0x1c 0x00000000' ] || exit 95
+echo ' ' > "$5" ;;
+enable|disable) [ "$2 $3" = "--user 0" ] || exit 96
+f=${4#com.android.shell:}
+[ -f "$f" ] || exit 97
+if [ "$1" = enable ]; then
+[ "$SC:$f" = partial:XQCT72Handle02Dark ] && exit 4
+echo x > "$f"
+else
+[ "$SC" = stuck ] && exit 5
+echo ' ' > "$f"
+fi ;;
+enable-exclusive)
+[ "$2 $3 $4" = '--user 0 --category' ] || exit 98
+case "$5" in
+com.android.internal.systemui.navbar.threebutton)
+[ "$SC" = denied ] && exit 1
+[ "$SC" = noop ] && exit 0
+echo 0 >nav
+if [ "$SC" = interrupt ]; then kill -TERM "$PPID"; fi ;;
+com.android.internal.systemui.navbar.gestural"$SUFFIX")
+if [ "$SC" = retry ] && [ ! -f once ]; then touch once; exit 1; fi
+[ "$SC" = stranded ] && exit 1
+echo 2 >nav ;;
+*) exit 99 ;;
+esac ;;
+*) exit 100 ;; esac ;;
+esac
